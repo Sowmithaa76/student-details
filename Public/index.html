@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student record form</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<h1>Student Registration</h1>
+<p class="sub">Type the details and watch the ID card fill in.</p>
+</div>
+<section class="wrap main">
+  <div class="card">
+    <div id="avatar">?</div>
+    <div id="pname">Student name</div>
+    <p id="pinfo"></p>
+  </div>
+  <form id="form">
+    <label>Student name<input name="name" required></label>
+    <label>Age<input name="age" type="number" min="5" max="100" required></label>
+    <label>Marks (out of 100)<input name="marks" type="number" min="0" max="100" required></label>
+    <label>Class<input name="class" required></label>
+    <p id="msg" role="status"></p>
+    <button>Save student</button>
+  </form>
+</section>
+<section class="wrap">
+  <h2>Saved students</h2>
+  <div class="table"><table>
+    <thead><tr><th>Name</th><th>Age</th><th>Marks</th><th>Class</th></tr></thead>
+    <tbody id="list"></tbody>
+  </table></div>
+</section>
+<script>
+const form = document.getElementById("form");
+const msg = document.getElementById("msg");
+
+function getData() {
+  const d = Object.fromEntries(new FormData(form));
+  if (d.age === "") delete d.age;
+  else d.age = Number(d.age);
+  if (d.marks === "") delete d.marks;
+  else d.marks = Number(d.marks);
+  return d;
+}
+function preview() {
+  const d = getData();
+  document.getElementById("avatar").textContent = (d.name || "?").trim().charAt(0).toUpperCase() || "?";
+  document.getElementById("pname").textContent = d.name || "Student name";
+  document.getElementById("pinfo").textContent =
+    `Class: ${d.class || "-"} | Age: ${d.age ?? "-"} | Marks: ${d.marks ?? "-"}`;
+}
+function show(text, type) {
+  msg.textContent = text;
+  msg.className = type;
+}
+async function loadStudents() {
+  try {
+    const res = await fetch("/api/students");
+    const result = await res.json();
+    if (!result.success) return;
+    const list = document.getElementById("list");
+    list.replaceChildren();
+    result.data.forEach((s) => {
+      const tr = list.insertRow();
+      [s.name, s.age, s.marks, s.class].forEach((v) => (tr.insertCell().textContent = v));
+    });
+  } catch (e) {
+    show("Could not load students", "err");
+  }
+}
+form.addEventListener("input", preview);
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    const res = await fetch("/api/students", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(getData()),
+    });
+    const result = await res.json();
+    if (!result.success) return show(result.message, "err");
+    show("201 Created: Student saved successfully", "ok");
+    form.reset();
+    preview();
+    loadStudents();
+  } catch (e) {
+    show("Server is not reachable", "err");
+  }
+});
+preview();
+loadStudents();
+</script>
+</body>
+</html>

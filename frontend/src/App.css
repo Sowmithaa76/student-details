@@ -1,0 +1,179 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e9f1ee;
+  color: #10302b;
+  font: 16px/1.5 "Nunito", sans-serif;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: auto;
+  padding: 24px;
+}
+
+h1 {
+  margin: 16px 0 4px;
+  font-size: 34px;
+  text-align: center;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+}
+
+.sub {
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.main {
+  flex: 1 1 300px;
+  min-width: 0;
+  border-radius: 18px;
+  padding: 28px;
+}
+
+.card {
+  background: #0f5c4c;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+#avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: #FACC15;
+  color: #10302b;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  font-weight: 800;
+}
+
+#pname {
+  font-size: 26px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+#pinfo {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+form {
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 2px solid #b7ccc6;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+}
+
+input:focus {
+  outline: 0;
+  border-bottom-color: #0f5c4d;
+  background: #f3f8f6;
+}
+
+button {
+  background: #ffd166;
+  color: #10302b;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px;
+  font: 800 16px "Nunito", sans-serif;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+button:focus-visible {
+  outline: 3px solid #0f5c4d;
+}
+
+#msg {
+  margin: 0;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.ok {
+  background: #ddf4e4;
+  color: #17603a;
+}
+
+.err {
+  background: #fde5e2;
+  color: #a52a1f;
+}
+
+.table {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 18px;
+}
+
+table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 12px 18px;
+  border-bottom: 1px solid #e1ebe8;
+}
+
+th {
+  background: #d5e6e1;
+}
+
+.empty {
+  text-align: center;
+  color: #5b7872;
+}
